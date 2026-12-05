@@ -20,6 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest(properties = "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}")
 @AutoConfigureMockMvc
+@org.springframework.test.context.ActiveProfiles("test")
 @EmbeddedKafka(partitions = 3, topics = "messages.inbound")
 class MessageApiTest {
     @Autowired MockMvc mvc;

@@ -17,3 +17,11 @@ Read the topic:
       --bootstrap-server localhost:9092 --topic messages.inbound --from-beginning
 
 Tests (no Docker needed): mvn test
+
+## Step 2: consumer, PostgreSQL, retries, dead-letter topic
+
+    docker compose up -d
+    mvn spring-boot:run
+
+POST a message, then: curl localhost:8080/api/messages/<id>
+Failed records go to the topic messages.inbound.dlt.

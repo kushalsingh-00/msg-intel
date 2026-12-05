@@ -16,8 +16,17 @@ public class MessageController {
     static final String TOPIC = "messages.inbound";
     private final KafkaTemplate<String, MessageEvent> kafka;
 
-    public MessageController(KafkaTemplate<String, MessageEvent> kafka) {
+    private final MessageRepository repository;
+
+    public MessageController(KafkaTemplate<String, MessageEvent> kafka, MessageRepository repository) {
         this.kafka = kafka;
+        this.repository = repository;
+    }
+
+    @GetMapping("/{id}")
+    public StoredMessage get(@PathVariable("id") String id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @PostMapping
