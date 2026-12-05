@@ -23,6 +23,9 @@ import org.springframework.test.web.servlet.MockMvc;
 @org.springframework.test.context.ActiveProfiles("test")
 @EmbeddedKafka(partitions = 3, topics = "messages.inbound")
 class MessageApiTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    org.springframework.ai.vectorstore.VectorStore vectorStore;
+
     @Autowired MockMvc mvc;
     @Autowired EmbeddedKafkaBroker broker;
 

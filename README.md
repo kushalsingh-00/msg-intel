@@ -25,3 +25,12 @@ Tests (no Docker needed): mvn test
 
 POST a message, then: curl localhost:8080/api/messages/<id>
 Failed records go to the topic messages.inbound.dlt.
+
+## Step 3: embeddings and semantic search
+
+    ollama pull nomic-embed-text
+    docker compose up -d
+    mvn spring-boot:run
+    curl "localhost:8080/api/search?q=promising%20fixed%20profits"
+
+Only messages consumed from this step onwards are searchable.

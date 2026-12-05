@@ -20,6 +20,9 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 @EmbeddedKafka(partitions = 3, topics = {"messages.inbound", "messages.inbound.dlt"})
 class ConsumerTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    org.springframework.ai.vectorstore.VectorStore vectorStore;
+
     @Autowired KafkaTemplate<String, MessageEvent> kafka;
     @Autowired MessageRepository repository;
     @Autowired EmbeddedKafkaBroker broker;
